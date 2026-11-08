@@ -16,22 +16,23 @@ jobs:
   build:
     name: Check-Up
     runs-on: ubuntu-latest
-    
+
     strategy:
       matrix:
-        node-version: [10.x, 12.x, 14.x]
+        node-version: [18.x, 20.x, 22.x]
 
     steps:
     - name: Getting Source files...
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
+    - name: Setup Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: yarn
     - name: Initialization...
-      uses: borales/actions-yarn@v2.3.0
-      with:
-        cmd: install # will run `yarn install` command
+      run: yarn install --frozen-lockfile
     - name: Building...
-      uses: borales/actions-yarn@v2.3.0
-      with:
-        cmd: build # will run `yarn build` command
+      run: yarn build
   packaging:
     name: Packaging
     needs: build
@@ -39,19 +40,20 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     steps:
       - name: Getting Source files...
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: yarn
       - name: Initialization...
-        uses: borales/actions-yarn@v2.3.0
-        with:
-          cmd: install # will run `yarn install` command
+        run: yarn install --frozen-lockfile
       - name: Building...
-        uses: borales/actions-yarn@v2.3.0
-        with:
-          cmd: build # will run `yarn build` command
+        run: yarn build
       - name: Preparing artifacts folder
         run: mkdir artifacts
       - name: Zipping package
-        uses: montudor/action-zip@v0.1.0
+        uses: montudor/action-zip@v1
         with:
           args: zip -qq -r ./artifacts/package.zip ./dist
       - name: Create Release
@@ -65,12 +67,12 @@ jobs:
           draft: false
           prerelease: false
       - name: Upload Release Asset
-        id: upload-release-asset 
+        id: upload-release-asset
         uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.REPO_TOKEN }}
         with:
-          upload_url: ${{ steps.create_release.outputs.upload_url }} # This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-github-actions/#passing-data-to-future-steps 
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
           asset_path: ./artifacts/package.zip
           asset_name: Package
           asset_content_type: application/zip
