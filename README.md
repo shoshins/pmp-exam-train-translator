@@ -6,6 +6,7 @@
 | ![Rating](https://img.shields.io/chrome-web-store/stars/jkpnolnkacalnkhekhglefcknffdkahe?label=Chrome%20Rating&style=for-the-badge)      |
 | ![Build Status](https://img.shields.io/github/workflow/status/shoshins/pmp-exam-train-translator/Node.js%20CI?label=Build%20Status&style=for-the-badge)      |
 | ![Last Commit](https://img.shields.io/github/last-commit/shoshins/pmp-exam-train-translator?label=Last%20Commit&style=for-the-badge)      |
+| ![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/shoshins/pmp-exam-train-translator?utm_source=oss&utm_medium=github&utm_campaign=shoshins%2Fpmp-exam-train-translator&labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews) |
 
 # What is it?
 Translator for the Official PMP Train Exam
